@@ -23,7 +23,7 @@ THE SOFTWARE.
 package lib
 
 import (
-	"github.com/J-Siu/go-helper/v2/strany"
+	"encoding/json"
 )
 
 type EventMap any
@@ -56,4 +56,10 @@ func (t *EventMaps) Filter() IEvents {
 	return t
 }
 
-func (t *EventMaps) String() string { return strany.Any(t.EventsProperties.Maps) + "\n" }
+func (t *EventMaps) String() string {
+	if b, err := json.MarshalIndent(t.EventsProperties, "", "  "); err == nil {
+		return string(b)
+	} else { // This should never happen
+		return "EventMaps:" + err.Error()
+	}
+}

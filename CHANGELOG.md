@@ -32,3 +32,5 @@
   - refactor
 - v1.1.11
   - feat: simplify time option logic
+- v1.1.12
+  - dep: rm go-helper
