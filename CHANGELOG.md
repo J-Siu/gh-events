@@ -34,3 +34,7 @@
   - feat: simplify time option logic
 - v1.1.12
   - dep: rm go-helper
+- v1.1.13
+  - remove ansiterm
+  - use go 1.27.5
+  - use json/v2
