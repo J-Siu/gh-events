@@ -26,11 +26,11 @@ import (
 	"fmt"
 	"strconv"
 	"strings"
+	"text/tabwriter"
 	"time"
 
 	"github.com/J-Siu/gh-events/global"
 	"github.com/J-Siu/gh-events/schema"
-	"github.com/juju/ansiterm"
 )
 
 // processed event info from GitHub event
@@ -169,7 +169,7 @@ func (t *EventInfos) Has(info *EventInfo) bool {
 func (t *EventInfos) String() string {
 	var (
 		strBuilder strings.Builder
-		tabWriter  = ansiterm.NewTabWriter(&strBuilder, 1, 1, 1, ' ', 0)
+		tabWriter  = tabwriter.NewWriter(&strBuilder, 1, 1, 1, ' ', 0)
 	)
 
 	for _, info := range *t.List {
