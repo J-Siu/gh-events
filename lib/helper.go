@@ -22,7 +22,18 @@ THE SOFTWARE.
 
 package lib
 
-import "strings"
+import (
+	"encoding/json/v2"
+	"strings"
+)
+
+var (
+	JsonOptions = json.JoinOptions(
+		json.Deterministic(true),
+		json.FormatNilMapAsNull(true),
+		json.FormatNilSliceAsNull(true),
+	)
+)
 
 func MatchFilter(filter []string, strAction, strPayloadAction, strType string) bool {
 	return !(strAction != "" && matchSubstrings(filter, strAction) ||

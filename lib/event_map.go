@@ -23,7 +23,7 @@ THE SOFTWARE.
 package lib
 
 import (
-	"encoding/json"
+	"encoding/json/v2"
 )
 
 type EventMap any
@@ -57,7 +57,7 @@ func (t *EventMaps) Filter() IEvents {
 }
 
 func (t *EventMaps) String() string {
-	if b, err := json.MarshalIndent(t.EventsProperties, "", "  "); err == nil {
+	if b, err := json.Marshal(t.EventsProperties, JsonOptions); err == nil {
 		return string(b)
 	} else { // This should never happen
 		return "EventMaps:" + err.Error()
